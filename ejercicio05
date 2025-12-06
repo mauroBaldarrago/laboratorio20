@@ -1,0 +1,94 @@
+estudiantes = []
+
+
+def mostrar_menu():
+    print("\nREGISTRO DE ESTUDIANTES")
+    print("1. Agregar estudiante")
+    print("2. Mostrar estudiantes")
+    print("3. Mostrar mejor promedio")
+    print("4. Buscar estudiante")
+    print("5. Eliminar estudiante")
+    print("6. Salir")
+
+
+def agregar_estudiante():
+    nombre = input("Nombre: ").strip()
+    edad = int(input("Edad: "))
+    promedio = float(input("Promedio: "))
+
+    estudiante = {
+        "nombre": nombre,
+        "edad": edad,
+        "promedio": promedio
+    }
+
+    estudiantes.append(estudiante)
+    print("Estudiante registrado")
+
+
+def mostrar_estudiantes():
+    if not estudiantes:
+        print("No hay estudiantes registrados")
+        return
+
+    print("\nLISTA DE ESTUDIANTES")
+    for i, e in enumerate(estudiantes, start=1):
+        print(f"{i}. {e['nombre']} | Edad: {e['edad']} | Promedio: {e['promedio']}")
+
+
+def mejor_promedio():
+    if not estudiantes:
+        print("No hay estudiantes registrados")
+        return
+
+    mejor = max(estudiantes, key=lambda x: x["promedio"])
+    print("\nMEJOR PROMEDIO")
+    print(f"Nombre: {mejor['nombre']}")
+    print(f"Promedio: {mejor['promedio']}")
+
+
+def buscar_estudiante():
+    nombre = input("Ingresa el nombre para buscar: ").strip()
+
+    for e in estudiantes:
+        if e["nombre"].lower() == nombre.lower():
+            print("\nESTUDIANTE ENCONTRADO")
+            print(f"Nombre: {e['nombre']}")
+            print(f"Edad: {e['edad']}")
+            print(f"Promedio: {e['promedio']}")
+            return
+
+    print("Estudiante no encontrado")
+
+
+def eliminar_estudiante():
+    nombre = input("Nombre del estudiante a eliminar: ").strip()
+
+    for e in estudiantes:
+        if e["nombre"].lower() == nombre.lower():
+            estudiantes.remove(e)
+            print("Estudiante eliminado")
+            return
+
+    print("Estudiante no encontrado")
+
+
+while True:
+    mostrar_menu()
+    opcion = input("Seleccione una opción (1-6): ").strip()
+
+    if opcion == "1":
+        agregar_estudiante()
+    elif opcion == "2":
+        mostrar_estudiantes()
+    elif opcion == "3":
+        mejor_promedio()
+    elif opcion == "4":
+        buscar_estudiante()
+    elif opcion == "5":
+        eliminar_estudiante()
+    elif opcion == "6":
+        print("Programa finalizado")
+        break
+    else:
+        print("Opción inválida")
